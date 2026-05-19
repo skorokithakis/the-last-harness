@@ -4,6 +4,10 @@ All notable changes to The Last Harness will be documented in this file.
 
 ## [Unreleased]
 
+### Added
+
+- Added footer subscription usage for supported OpenAI/Codex and Anthropic OAuth subscription sessions; weekly usage remains hidden by default and is controlled with `/usage`.
+
 ## [0.8.1] - 2026-05-19
 
 ### Added
