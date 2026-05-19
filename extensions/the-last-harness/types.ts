@@ -15,6 +15,48 @@ export type TlhGnosisState = "enabled" | "disabled" | "unset";
 
 export type TlhGnosisSlashAction = "toggle" | "status" | "enable" | "disable";
 
+export type TlhUsageLimitsConfig = {
+	showWeekly?: boolean;
+};
+
+export type TlhUsageWeeklyAction = "on" | "off" | "toggle";
+
+export type TlhSubscriptionUsageProvider = "openai-codex" | "anthropic";
+
+export type TlhSubscriptionUsageWindow = {
+	key: string;
+	label: string;
+	used?: number;
+	limit?: number;
+	remaining?: number;
+	percent?: number;
+	resetsAt?: string;
+	durationMs?: number;
+};
+
+export type TlhSubscriptionUsageSnapshot = {
+	provider: TlhSubscriptionUsageProvider;
+	fetchedAt: number;
+	windows: {
+		session: TlhSubscriptionUsageWindow;
+		weekly?: TlhSubscriptionUsageWindow;
+	};
+};
+
+export type TlhSubscriptionUsageSnapshotProvider = {
+	getSnapshot(provider?: string): TlhSubscriptionUsageSnapshot | undefined;
+};
+
+export type TlhUsageRefreshOptions = {
+	force?: boolean;
+};
+
+export type TlhUsageLimitsWriteResult = {
+	settingsPath: string;
+	backupPath?: string;
+	changed: boolean;
+};
+
 export type TlhUpdateCheckConfig = {
 	enabled?: boolean;
 };
@@ -46,6 +88,7 @@ export type TlhPrimaryAgentWriteResult = {
 export type TlhSettings = {
 	tlh?: {
 		gnosis?: TlhGnosisConfig;
+		usageLimits?: TlhUsageLimitsConfig;
 		updateCheck?: TlhUpdateCheckConfig;
 		telemetry?: TlhTelemetryConfig;
 		primaryAgent?: TlhPrimaryAgentConfig;
